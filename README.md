@@ -1,0 +1,41 @@
+# Portable harness
+
+A working method for one AI agent, as plain files: rules it follows every turn, workflows it runs as staged contracts, and a memory contract so work survives a new session. It holds no company, client or project facts. You add yours.
+
+## Set up (about 10 minutes)
+1. Put this folder at `~/harness` and run `git init` in it.
+2. Make the agent load five files on every turn: `AGENTS.md`, `rules/core-rules.md`, `rules/turn-contract.md`, `rules/standing-rules.md`, `memory/user.md`.
+   - OpenCode: link `AGENTS.md` into `~/.config/opencode/`, then in `opencode.json` set `"instructions"` to the other four paths and `"skills"` to `["~/harness/skills"]`. `agents/builder.md` is a ready builder subagent.
+   - Claude Code: start it in this folder. `CLAUDE.md` imports the five files.
+   - Any other agent: paste or point its system instructions at the same five files.
+3. Fill in `memory/user.md` (who the owner is and how they like to work) and `context/reference-facts.md` (hosts, accounts, where things live). Leave what you do not know empty; the agent adds to them as it learns.
+4. Give it a real job. It will open a folder under `work/` and add a line to `log.md` when it finishes.
+
+## What you must supply
+The rules assume five tools this pack does not ship. List each in `context/reference-facts.md` as present or missing. Until one exists the step that needs it does not run and the agent reports that it could not check. Set up the masking tool before any client text is read.
+
+| Tool | Used by |
+|---|---|
+| A local masking tool and a names file (no model call) | client data rule C-H07, mail triage |
+| A site QA script (phone width, links) | web build, extended rules |
+| A backup and undo script | fix |
+| A pre-send check and send log | mail triage |
+| A second model for outside review | verify, subagents |
+
+Rules that name a log (delivery failures, band-aids, findings) expect a table in `state/`; create it on first use.
+
+## What is in here
+| Path | What |
+|---|---|
+| `AGENTS.md` | always loaded: the routing index and the short rules |
+| `rules/` | core rules, turn contract, subagents, operating discipline, memory contract, standing rules, extended rules, writing to the owner |
+| `workflows/<name>/CONTEXT.md` | each role as a staged contract (Hat, Inputs, Stages, Stop door) |
+| `skills/` | empty: add your own skills here, one folder each with a `SKILL.md`, and name them in a workflow's `skills:` line |
+| `memory/`, `context/` | empty forms for your owner and business |
+| `work/`, `state/`, `inbox/`, `log.md` | where jobs, recurring tables, unsure items and history go |
+
+## How to change it
+The owner's new rules go in `rules/standing-rules.md`, newest last. Change one thing at a time, write down how to undo it, and remove something when you add something, so the every-turn text does not grow.
+
+## Licence
+MIT. See `LICENSE`.
