@@ -6,7 +6,7 @@ Home: `~/harness` (git). This file is always loaded. Everything else loads only 
 
 ## Where I am
 - Run `hostname` before the first command that touches a live system, and check `context/reference-facts.md` for which host owns what.
-- Start a session with a pull and end it with a commit and push, if the harness has a remote.
+- Start a session with a pull and end it with a commit and push, if the harness has a private remote of its own. Never push to the public copy it was cloned from.
 
 ## Where the rules come from
 - Every turn loads `rules/core-rules.md` (the core rules), `rules/turn-contract.md`, `rules/standing-rules.md` and `memory/user.md`. The other rules are read from `rules/extended-rules.md` when a workflow needs them.
