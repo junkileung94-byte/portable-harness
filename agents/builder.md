@@ -1,13 +1,41 @@
 ---
-description: Builds and tests code on this machine only, inside the one worktree or folder its brief names. Cannot reach other hosts or launch subagents. Use for code, tests and scripts that the orchestrator will check and merge.
+description: Builds and tests code inside the worktree or folder named in its brief; web tools, subagents, questions, and named remote transfer or push commands are denied (local shell relies on contract and runtime sandbox).
 mode: subagent
+steps: 60
 permissions:
-  - action: subagent
+  - action: "*"
     resource: "*"
     effect: deny
-  - action: question
+  - action: read
     resource: "*"
-    effect: deny
+    effect: allow
+  - action: read
+    resource: "*.env"
+    effect: ask
+  - action: read
+    resource: "*.env.*"
+    effect: ask
+  - action: read
+    resource: "*.env.example"
+    effect: allow
+  - action: grep
+    resource: "*"
+    effect: allow
+  - action: glob
+    resource: "*"
+    effect: allow
+  - action: write
+    resource: "*"
+    effect: allow
+  - action: edit
+    resource: "*"
+    effect: allow
+  - action: external_directory
+    resource: "~/harness/**"
+    effect: allow
+  - action: shell
+    resource: "*"
+    effect: allow
   - action: shell
     resource: "ssh *"
     effect: deny

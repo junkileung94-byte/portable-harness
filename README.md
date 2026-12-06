@@ -5,7 +5,19 @@ A working method for one AI agent, as plain files: rules it follows every turn, 
 ## Set up (about 10 minutes)
 1. Put this folder at `~/harness` as a git repository of your own. If you cloned it, run `git -C ~/harness remote remove origin`, so the facts you add are never pushed back to the public copy. If you downloaded it, run `git init` in it. Add a private remote later if you want a backup.
 2. Make the agent load five files on every turn: `AGENTS.md`, `rules/core-rules.md`, `rules/turn-contract.md`, `rules/standing-rules.md`, `memory/user.md`.
-   - OpenCode: link `AGENTS.md` into `~/.config/opencode/`, then in `opencode.json` set `"instructions"` to the other four paths and `"skills"` to `["~/harness/skills"]`. `agents/builder.md` is a ready builder subagent.
+   - OpenCode (v2): create `~/.config/opencode/agents` (`mkdir -p ~/.config/opencode/agents`). If `~/.config/opencode/AGENTS.md` already exists and is not already a link to `~/harness/AGENTS.md`, move it to an unused backup path first, then run `ln -s ~/harness/AGENTS.md ~/.config/opencode/AGENTS.md`. Check `~/.config/opencode/agents/` for any existing files or broken symlinks matching `triage.md`, `explore.md`, `writer.md`, `builder.md`, `analyst.md`, or `verifier.md` (back up any custom files and remove broken symlinks so all six link cleanly, especially `explore.md`, which overrides OpenCode's built-in explore agent), then run `ln -s ~/harness/agents/*.md ~/.config/opencode/agents/`. Merge these keys into `~/.config/opencode/opencode.json` (or create the file with them):
+     ```json
+     {
+       "instructions": [
+         "~/harness/rules/core-rules.md",
+         "~/harness/rules/turn-contract.md",
+         "~/harness/rules/standing-rules.md",
+         "~/harness/memory/user.md"
+       ],
+       "skills": ["~/harness/skills"]
+     }
+     ```
+     To override models per tier, add an optional `"agents"` object under the top level mapping `"triage"`, `"explore"`, `"writer"`, `"builder"`, `"analyst"`, or `"verifier"` to a `{"model": "provider/model"}` entry using model IDs already configured in your OpenCode setup.
    - Claude Code: start it in this folder. `CLAUDE.md` imports the five files.
    - Codex: run `mkdir -p ~/.codex && cat ~/harness/CODEX.md >> ~/.codex/AGENTS.md` once. Codex then reads the five files at the start of every chat, in any folder. Start it in this folder when the job is harness work, so it can write `work/` and `log.md`. Run the command once only; to undo it, delete the block headed `# Harness for Codex` from `~/.codex/AGENTS.md`.
    - Any other agent: paste or point its system instructions at the same five files.
@@ -30,7 +42,7 @@ Rules that name a log (delivery failures, band-aids, findings) expect a table in
 |---|---|
 | `AGENTS.md` | always loaded: the routing index and the short rules |
 | `CLAUDE.md`, `CODEX.md` | entry points for Claude Code and Codex |
-| `agents/` | a ready builder subagent for OpenCode |
+| `agents/` | six typed OpenCode subagents (`triage`, `explore`, `writer`, `builder`, `analyst`, `verifier`) |
 | `rules/` | core rules, turn contract, subagents, operating discipline, memory contract, standing rules, extended rules, writing to the owner |
 | `workflows/<name>/CONTEXT.md` | each role as a staged contract (Hat, Inputs, Stages, Stop door) |
 | `skills/` | empty: add your own skills here, one folder each with a `SKILL.md`, and name them in a workflow's `skills:` line |

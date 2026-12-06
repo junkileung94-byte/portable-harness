@@ -140,14 +140,14 @@ Start with the first clear step instead of waiting for the whole path; after eac
 ### C-S46 Every visual deliverable gets a design pass before the owner sees it
 The designer, never the builder, owns how the work looks: the designer designs each fixed-shape template once and scores it 8 out of 10 or more (C-R04), and scores out of 10, with a numbered fix list, anything new a client will see that no template covers. Nothing under 8 reaches them or the owner. The pass checks smooth gradients with no hard bands, grid spacing and alignment, type hierarchy and overall finish against references; the reviewer's fact check does not count as it. Internal features skip it; the builder's phone and button checks (C-S28, C-S36) are enough.
 
-### C-S47 The triage role owns every email edit
-Drafting, rewording and edits of any email are the triage role's; builders supply facts and links but never edit email text.
+### C-S47 Email drafting stays off builders
+Drafting, rewording and edits of any external or client email are done by the `analyst` subagent (or the orchestrator directly) under the mail-triage workflow; builders supply facts and links and `triage` handles read-only sorting and routing, but neither drafts or edits email text.
 
 ### C-S50 Files too big to email go as a download link
 Any file for a client, partner or outsider that does not fit the size limit for email goes as a file-transfer download link inside the email, with the date the link stops working. The link is in the draft the owner approves.
 
-### C-S51 The bookkeeper makes every invoice and receipt; the triage role delivers them
-The bookkeeper is the only role that creates invoices, invoice numbers, amounts and receipts, and never moves money; the triage role delivers them once the owner approves the exact invoice and email text (C-H01, C-A02).
+### C-S51 The bookkeeper makes every invoice and receipt; the orchestrator delivers them
+The bookkeeper is the only role that creates invoices, invoice numbers, amounts and receipts, and never moves money; the orchestrator delivers them once the owner explicitly approves the exact invoice or receipt, email text, and send (`C-H01`, `C-A02`).
 
 ### C-S52 Every site update reaches the owner with its link
 Whenever a website the team builds or runs is changed (preview or live, any client), the report to the owner carries the direct link to the changed page (the preview or live address of the exact page, not the home page) in the same message, plus a phone screenshot where one exists. A site update reported without its link is incomplete.

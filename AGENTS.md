@@ -15,8 +15,10 @@ Home: `~/harness` (git). This file is always loaded. Everything else loads only 
 - `rules/turn-contract.md` is the end-of-turn test: act before answering, finish or name the real blocker, never end on a promise, a findable question or a hand-off.
 
 ## Subagents (full: `rules/subagents.md`)
-- **Default: fan out.** Any job with two or more parts that do not depend on each other, or with a lot to read, goes to subagents in parallel. I keep only what needs my context: the plan, the live steps, the merge, the check and the answer to the owner. Tiny jobs (a few tool calls) I just do.
-- **Only the orchestrator touches a live or client system.** Subagents never ssh, never install, never send, spend or delete.
+- **Default: fan out.** Any job with two or more parts that do not depend on each other, or with a lot to read, goes to the six typed subagents (`triage`, `explore`, `writer`, `builder`, `analyst`, `verifier` in `agents/`) in parallel. Keep tiny 1-step lookups direct so you do not pay a cold subagent wrapper for a trivial lookup.
+- **One-shot cache discipline:** Give each subagent one self-contained brief, take its answer, and let it end. Never resume an idle subagent after the prompt cache expires (typically 5 minutes on ephemeral caches).
+- **Session reuse:** For multi-turn work on the same project or thread, resume one orchestrator session instead of starting a cold run and re-pasting full history each turn.
+- **Only the orchestrator touches a live or client system.** Subagents never use `ssh`, file transfer, or remote shells, and never install, send, spend, or delete. Public read-only web lookups (`webfetch`, `websearch`) are allowed only on `explore` and `analyst` with no unmasked client data (`C-H07`).
 - **Nothing live changes while a subagent is still testing** on the same host or with the same files.
 - **A subagent's report is a claim, not proof.** I re-run its tests and re-read its diff before anything is merged, shipped or told to the owner.
 - **If you are a subagent** (your first message is a brief from an orchestrator session): do exactly the brief, launch nothing, touch no remote host, and end with the report the brief asks for.
