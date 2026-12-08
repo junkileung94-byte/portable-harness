@@ -20,6 +20,7 @@ A working method for one AI agent, as plain files: rules it follows every turn, 
      To override models per tier, add an optional `"agents"` object under the top level mapping `"triage"`, `"explore"`, `"writer"`, `"builder"`, `"analyst"`, or `"verifier"` to a `{"model": "provider/model"}` entry using model IDs already configured in your OpenCode setup.
    - Claude Code: start it in this folder. `CLAUDE.md` imports the five files.
    - Codex: run `mkdir -p ~/.codex && cat ~/harness/CODEX.md >> ~/.codex/AGENTS.md` once. Codex then reads the five files at the start of every chat, in any folder. Start it in this folder when the job is harness work, so it can write `work/` and `log.md`. Run the command once only; to undo it, delete the block headed `# Harness for Codex` from `~/.codex/AGENTS.md`.
+   - Cursor (Desktop or Cloud Agent): keep a private copy at `~/harness` with no public remote. Read `CURSOR.md`. In a Cloud Agent checkout of the public repo, still use `~/harness` as home for `work/`, `state/`, `inbox/` and `log.md`, and never push filled `memory/` or `context/` files to the public remote. Point always-on instructions at the same five files (this repo's `CLAUDE.md` already imports them when you start in the harness folder).
    - Any other agent: paste or point its system instructions at the same five files.
 3. Fill in `memory/user.md` (who the owner is and how they like to work) and `context/reference-facts.md` (hosts, accounts, where things live). Leave what you do not know empty; the agent adds to them as it learns.
 4. Give it a real job. It will open a folder under `work/` and add a line to `log.md` when it finishes.
@@ -41,7 +42,7 @@ Rules that name a log (delivery failures, band-aids, findings) expect a table in
 | Path | What |
 |---|---|
 | `AGENTS.md` | always loaded: the routing index and the short rules |
-| `CLAUDE.md`, `CODEX.md` | entry points for Claude Code and Codex |
+| `CLAUDE.md`, `CODEX.md`, `CURSOR.md` | entry points for Claude Code, Codex and Cursor |
 | `agents/` | six typed OpenCode subagents (`triage`, `explore`, `writer`, `builder`, `analyst`, `verifier`) |
 | `rules/` | core rules, turn contract, subagents, operating discipline, memory contract, standing rules, extended rules, writing to the owner |
 | `workflows/<name>/CONTEXT.md` | each role as a staged contract (Hat, Inputs, Stages, Stop door) |
